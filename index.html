@@ -1,1 +1,40 @@
-<!doctype html><html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Graphic design — Manish Reddy</title><link rel="stylesheet" href="site.css"><body><header id="top"><nav><a href="index.html">Work</a><a href="contact.html">Contact</a></nav><a class="brand" href="index.html"><img src="manish.png" width="984" height="144" alt="Manish Reddy"></a><details><summary aria-label="Menu"></summary><nav><a href="index.html">Work</a><a href="contact.html">Contact</a></nav></details></header><main class='grid'><a href='kilo.html'><img src='kilo-cover.jpg' width='1600' height='1000' alt='KILO-04'><span aria-hidden='true'>KILO-04</span></a><a href='zap.html'><img src='zap-cover.jpg' width='1600' height='1000' alt='ZapBasket'><span aria-hidden='true'>ZapBasket</span></a><a href='marga.html'><img src='marga-cover.jpg' width='1600' height='1000' alt='Mārga'><span aria-hidden='true'>Mārga</span></a><a href='polaris.html'><img src='polaris-cover.jpg' width='1600' height='1000' alt='Polaris India'><span aria-hidden='true'>Polaris India</span></a><a href='offset.html'><img src='offset-cover.jpg' width='1600' height='1000' alt='Offset'><span aria-hidden='true'>Offset</span></a><a href='vale.html'><img src='vale-cover.jpg' width='1600' height='1000' alt='Atelier Vale'><span aria-hidden='true'>Atelier Vale</span></a><a href='logos.html'><img src='logos-cover.jpg' width='1600' height='1000' alt='Logo Archive'><span aria-hidden='true'>Logo Archive</span></a></main><footer><a href="#top">Back to top ↑</a><a href="contact.html">Contact</a></footer></body></html>
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphic design — Manish Reddy</title><link rel="stylesheet" href="site.css">
+<style>
+header,main,footer{max-width:1280px}header{justify-content:space-between;height:116px}
+header nav{position:static}header .brand{width:min(240px,70%)}
+main{display:flex;flex-direction:column;gap:36px}
+main a{display:block;scroll-margin-top:64px}
+aside{position:sticky;top:0;background:#111110;z-index:1}
+aside nav{position:static;max-width:1280px;width:92%;margin:auto;gap:clamp(14px,2vw,32px);padding:16px 0;flex-wrap:wrap}
+aside a{color:#d8d4ca}aside a:hover,aside a[aria-current]{color:#faf6eb;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:960px){
+aside{display:none}header{height:126px}details{top:40px}
+details nav{position:absolute;max-height:70vh;overflow:auto;gap:0;min-width:184px;padding:12px 22px}details a{padding:11px 0}
+main{gap:20px}main a{scroll-margin-top:8px}
+}
+@media(max-width:650px){main{width:100%;gap:12px}}
+</style></head><body>
+<header id="top"><a class="brand" href="#top"><img src="manish.png" width="984" height="144" alt="Manish Reddy"></a>
+<nav><a href="contact.html">Contact</a></nav>
+<details><summary aria-label="Project menu"></summary><nav><a href='#kilo'>KILO-04</a><a href='#zap'>ZapBasket</a><a href='#marga'>Mārga</a><a href='#polaris'>Polaris India</a><a href='#offset'>Offset</a><a href='#vale'>Atelier Vale</a><a href='#logos'>Logo Archive</a><a href="contact.html">Contact</a></nav></details></header>
+<aside><nav aria-label="Projects"><a href='#kilo'>KILO-04</a><a href='#zap'>ZapBasket</a><a href='#marga'>Mārga</a><a href='#polaris'>Polaris India</a><a href='#offset'>Offset</a><a href='#vale'>Atelier Vale</a><a href='#logos'>Logo Archive</a></nav></aside>
+<main><a id='kilo' href='kilo.html'><img fetchpriority="high" src='kilo.jpg' width='1600' height='3000' alt='KILO-04'></a>
+<a id='zap' href='zap.html'><img loading="lazy" src='zap.jpg' width='1600' height='2000' alt='ZapBasket'></a>
+<a id='marga' href='marga.html'><img loading="lazy" src='marga.jpg' width='1600' height='3000' alt='Mārga'></a>
+<a id='polaris' href='polaris.html'><img loading="lazy" src='polaris.jpg' width='1600' height='2000' alt='Polaris India'></a>
+<a id='offset' href='offset.html'><img loading="lazy" src='offset.jpg' width='1600' height='1000' alt='Offset'></a>
+<a id='vale' href='vale.html'><img loading="lazy" src='vale.jpg' width='1600' height='2000' alt='Atelier Vale'></a>
+<a id='logos' href='logos.html'><img loading="lazy" src='logos.jpg' width='1600' height='1000' alt='Logo Archive'></a>
+</main>
+<footer><a href="#top">Back to top ↑</a><a href="contact.html">Contact</a></footer>
+<script>
+const menu=document.querySelector('details');
+document.addEventListener('click',e=>{if(!e.target.closest('summary'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+const projects=[...document.querySelectorAll('main a')],links=document.querySelectorAll('aside a');
+let active;
+function update(){const i=projects.findLastIndex(p=>p.getBoundingClientRect().top<innerHeight*.45);if(i===active)return;links[active]?.removeAttribute('aria-current');links[i]?.setAttribute('aria-current','location');active=i}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+</script></body></html>
